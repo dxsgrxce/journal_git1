@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Справочник — Электронный журнал{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Справочные данные</p>
+        <h1>Справочник</h1>
+        <p class="lead">Классы и предметы школы</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('index') }}">На главную</a>
+</section>
+
+<div class="grid-2">
+    <section class="card">
+        <div class="card__head">
+            <h2>Классы</h2>
+            <span class="count-badge">{{ classes|length }}</span>
+        </div>
+        {% if classes %}
+        <ul class="pill-list">
+            {% for c in classes %}
+            <li class="pill">{{ c[0] }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">Классов пока нет.</p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <div class="card__head">
+            <h2>Предметы</h2>
+            <span class="count-badge">{{ subjects|length }}</span>
+        </div>
+        {% if subjects %}
+        <ul class="pill-list">
+            {% for s in subjects %}
+            <li class="pill">{{ s[0] }}</li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="empty">Предметов пока нет.</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

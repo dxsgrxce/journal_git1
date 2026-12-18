@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ subject_name }} — Электронный журнал{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Урок</p>
+        <h1>{{ subject_name }}</h1>
+        <p class="lead">{{ class_name }} · {{ lesson_date }}</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('lessons') }}">← К списку уроков</a>
+</section>
+
+{% if error %}
+<div class="alert alert--error" role="alert">Оценка должна быть числом от 2 до 5</div>
+{% endif %}
+
+<section class="card table-card">
+    {% if rows %}
+    <div class="table-wrap">
+        <table class="grade-table">
+            <thead>
+                <tr>
+                    <th>Ученик</th>
+                    <th>Оценка</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in rows %}
+                <tr>
+                    <td class="cell-strong">{{ s[1] }} {{ s[2] }}</td>
+                    <td>
+                        <form class="grade-form" method="post">
+                            <input type="hidden" name="student_id" value="{{ s[0] }}">
+                            <input class="grade-input" name="grade" value="{{ s[3] }}"
+                                   inputmode="numeric" maxlength="1" placeholder="—"
+                                   aria-label="Оценка для {{ s[1] }} {{ s[2] }}">
+                            <button class="btn btn--small btn--primary" type="submit">Сохранить</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="hint">Оставьте поле пустым и нажмите «Сохранить», чтобы удалить оценку. Допустимые значения: 2–5.</p>
+    {% else %}
+    <p class="empty">В этом классе нет учеников.</p>
+    {% endif %}
+</section>
+{% endblock %}

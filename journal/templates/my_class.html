@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Мой класс — Электронный журнал{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Классное руководство</p>
+        <h1>Мой класс</h1>
+        <p class="lead">Средние баллы учеников</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('index') }}">На главную</a>
+</section>
+
+<section class="card table-card">
+    {% if rows %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Фамилия</th>
+                    <th>Имя</th>
+                    <th>Средний балл</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td class="cell-strong">{{ r[0] }}</td>
+                    <td>{{ r[1] }}</td>
+                    <td>
+                        {% if r[2] is not none %}
+                        <span class="grade-badge grade-badge--avg">{{ r[2] }}</span>
+                        {% else %}
+                        <span class="muted">—</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">В классе пока нет учеников.</p>
+    {% endif %}
+</section>
+{% endblock %}

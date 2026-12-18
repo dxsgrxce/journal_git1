@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход — Электронный журнал{% endblock %}
+{% block content %}
+<section class="auth">
+    <div class="card auth-card">
+        <div class="auth-card__icon" aria-hidden="true">ЭЖ</div>
+        <h1>Вход в журнал</h1>
+        <p class="lead">Введите логин и пароль, чтобы продолжить</p>
+
+        {% if error %}
+        <div class="alert alert--error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form class="form" method="post">
+            <label class="field">
+                <span>Логин</span>
+                <input name="login" autocomplete="username" placeholder="Например, teacher" required>
+            </label>
+            <label class="field">
+                <span>Пароль</span>
+                <input type="password" name="password" autocomplete="current-password"
+                       placeholder="••••••••" required>
+            </label>
+            <button class="btn btn--primary btn--block" type="submit">Войти</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Мои оценки — Электронный журнал{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Успеваемость</p>
+        <h1>Мои оценки</h1>
+        <p class="lead">Оценки по всем предметам</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('index') }}">На главную</a>
+</section>
+
+<section class="card table-card">
+    {% if rows %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Предмет</th>
+                    <th>Оценка</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                <tr>
+                    <td class="nowrap">{{ r[0] }}</td>
+                    <td class="cell-strong">{{ r[1] }}</td>
+                    <td><span class="grade-badge grade-badge--{{ r[2] }}">{{ r[2] }}</span></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">Оценок пока нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

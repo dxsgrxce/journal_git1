@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Ошибка {{ code }} — Электронный журнал{% endblock %}
+{% block content %}
+<section class="card error-page">
+    <p class="error-code">{{ code }}</p>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ message }}</p>
+    <a class="btn btn--primary" href="{{ url_for('index') }}">На главную</a>
+</section>
+{% endblock %}

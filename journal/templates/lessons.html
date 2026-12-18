@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Уроки — Электронный журнал{% endblock %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Расписание</p>
+        <h1>Уроки</h1>
+        <p class="lead">Все проведённые занятия</p>
+    </div>
+    <a class="btn btn--ghost" href="{{ url_for('index') }}">На главную</a>
+</section>
+
+<section class="card table-card">
+    {% if rows %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Класс</th>
+                    <th>Предмет</th>
+                    <th><span class="sr-only">Действия</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in rows %}
+                <tr>
+                    <td class="nowrap">{{ l[3] }}</td>
+                    <td><span class="badge badge--class">{{ l[1] }}</span></td>
+                    <td class="cell-strong">{{ l[2] }}</td>
+                    <td class="cell-action">
+                        <a class="btn btn--small btn--secondary"
+                           href="{{ url_for('lesson', lesson_id=l[0]) }}">Открыть</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty">Уроков пока нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

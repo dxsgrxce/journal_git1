@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+    <div>
+        <p class="eyebrow">Учебный год</p>
+        <h1>Электронный журнал</h1>
+        <p class="lead">Школа №5 — список учеников</p>
+    </div>
+    <div class="date-chip">
+        <span class="date-chip__label">Сегодня</span>
+        <span class="date-chip__value">{{ today }}</span>
+    </div>
+</section>
+
+<section class="card">
+    <div class="card__head">
+        <h2>Ученики</h2>
+        <span class="count-badge">{{ students|length }}</span>
+    </div>
+
+    {% if students %}
+    <ul class="student-grid">
+        {% for s in students %}
+        <li class="student-card">
+            <span class="avatar" aria-hidden="true">{{ s[1][0] }}{{ s[2][0] }}</span>
+            <span class="student-card__name">{{ s[1] }} {{ s[2] }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Учеников пока нет.</p>
+    {% endif %}
+</section>
+{% endblock %}

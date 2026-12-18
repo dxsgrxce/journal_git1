@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0f08">
+    <title>{% block title %}Электронный журнал{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% if session.get('user_id') %}is-auth{% else %}is-guest{% endif %}">
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="rough-ink" x="-10%" y="-60%" width="120%" height="220%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="5" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"
+                                   xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="rough-ink-sm" x="-10%" y="-35%" width="120%" height="170%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="2" seed="9" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2"
+                                   xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand__mark" aria-hidden="true">ЭЖ</span>
+                <span class="brand__text">
+                    <span class="brand__title">Электронный журнал</span>
+                    <span class="brand__subtitle">Школа №5</span>
+                </span>
+            </a>
+
+            {% if session.get("user_id") %}
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a class="{% if request.endpoint == 'index' %}is-active{% endif %}"
+                   href="{{ url_for('index') }}">Главная</a>
+
+                {% if session.get("role") == "teacher" %}
+                    <a class="{% if request.endpoint in ('lessons', 'lesson') %}is-active{% endif %}"
+                       href="{{ url_for('lessons') }}">Уроки</a>
+                    <a class="{% if request.endpoint == 'classes' %}is-active{% endif %}"
+                       href="{{ url_for('classes') }}">Справочник</a>
+                {% endif %}
+
+                {% if session.get("role") == "student" %}
+                    <a class="{% if request.endpoint == 'grades_of' %}is-active{% endif %}"
+                       href="{{ url_for('grades_of', student_id=session.get('student_id')) }}">Мои оценки</a>
+                {% endif %}
+
+                {% if session.get("role") == "homeroom" %}
+                    <a class="{% if request.endpoint == 'my_class' %}is-active{% endif %}"
+                       href="{{ url_for('my_class') }}">Мой класс</a>
+                {% endif %}
+
+                <a class="nav-logout" href="{{ url_for('logout') }}">Выйти</a>
+            </nav>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
