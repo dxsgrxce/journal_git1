@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+    <defs>
+        <filter id="rough" x="-35%" y="-35%" width="170%" height="170%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="19" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="blood" cx="42%" cy="38%" r="70%">
+            <stop offset="0%" stop-color="#ef1b27"/>
+            <stop offset="55%" stop-color="#cf101c"/>
+            <stop offset="100%" stop-color="#950811"/>
+        </radialGradient>
+    </defs>
+
+    <g filter="url(#rough)" fill="url(#blood)">
+        <!-- Основное пятно -->
+        <path d="M198 68c28-12 55-4 78 12 18 13 30 33 46 50 15 17 30 38 20 60-9 19-34 24-44 43-10 18-20 38-44 43-24 5-45-11-68-16-24-6-52 0-70-19-17-18-12-45-16-68-4-24-22-49-3-65 17-14 45-2 65-13 13-8 23-21 36-27z"/>
+        <!-- Потёки -->
+        <path d="M166 232c-3 18-4 36 1 54 4 14 15 12 13-2-2-17-2-35-1-52z"/>
+        <path d="M238 238c-2 24-3 47 2 68 4 15 16 13 14-2-2-22-3-44-2-66z"/>
+        <path d="M118 214c-2 13-2 26 1 38 3 11 11 9 9-2-1-12-1-24-1-36z"/>
+        <!-- Брызги и капли -->
+        <circle cx="52" cy="74" r="6"/>
+        <circle cx="34" cy="148" r="4"/>
+        <circle cx="72" cy="236" r="5"/>
+        <circle cx="124" cy="266" r="3.5"/>
+        <circle cx="116" cy="38" r="5"/>
+        <circle cx="168" cy="26" r="3"/>
+        <circle cx="246" cy="20" r="4"/>
+        <circle cx="342" cy="84" r="7"/>
+        <circle cx="372" cy="148" r="4.5"/>
+        <circle cx="358" cy="214" r="4"/>
+        <circle cx="326" cy="262" r="5.5"/>
+        <circle cx="282" cy="288" r="3.5"/>
+        <circle cx="352" cy="40" r="3"/>
+        <ellipse cx="318" cy="190" rx="13" ry="4" transform="rotate(-24 318 190)"/>
+        <ellipse cx="78" cy="104" rx="10" ry="3.5" transform="rotate(32 78 104)"/>
+        <ellipse cx="278" cy="42" rx="9" ry="3" transform="rotate(18 278 42)"/>
+        <ellipse cx="90" cy="196" rx="8" ry="3" transform="rotate(-38 90 196)"/>
+    </g>
+</svg>

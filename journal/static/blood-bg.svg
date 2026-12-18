@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+        <filter id="rough-bg" x="-30%" y="-30%" width="160%" height="160%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="46" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <g id="splat">
+            <path d="M198 68c28-12 55-4 78 12 18 13 30 33 46 50 15 17 30 38 20 60-9 19-34 24-44 43-10 18-20 38-44 43-24 5-45-11-68-16-24-6-52 0-70-19-17-18-12-45-16-68-4-24-22-49-3-65 17-14 45-2 65-13 13-8 23-21 36-27z"/>
+            <path d="M166 232c-3 18-4 36 1 54 4 14 15 12 13-2-2-17-2-35-1-52z"/>
+            <path d="M238 238c-2 24-3 47 2 68 4 15 16 13 14-2-2-22-3-44-2-66z"/>
+            <circle cx="52" cy="74" r="6"/>
+            <circle cx="34" cy="148" r="4"/>
+            <circle cx="72" cy="236" r="5"/>
+            <circle cx="124" cy="266" r="3.5"/>
+            <circle cx="116" cy="38" r="5"/>
+            <circle cx="168" cy="26" r="3"/>
+            <circle cx="246" cy="20" r="4"/>
+            <circle cx="342" cy="84" r="7"/>
+            <circle cx="372" cy="148" r="4.5"/>
+            <circle cx="358" cy="214" r="4"/>
+            <circle cx="326" cy="262" r="5.5"/>
+            <circle cx="282" cy="288" r="3.5"/>
+            <circle cx="352" cy="40" r="3"/>
+            <ellipse cx="318" cy="190" rx="13" ry="4" transform="rotate(-24 318 190)"/>
+            <ellipse cx="78" cy="104" rx="10" ry="3.5" transform="rotate(32 78 104)"/>
+        </g>
+    </defs>
+
+    <g opacity="0.3" fill="#d0121e" filter="url(#rough-bg)">
+        <use href="#splat" transform="translate(1070 20) rotate(14) scale(1.55)"/>
+        <use href="#splat" transform="translate(60 560) rotate(-24) scale(1.05)"/>
+        <use href="#splat" transform="translate(690 760) rotate(42) scale(0.42)"/>
+        <use href="#splat" transform="translate(1230 690) rotate(-12) scale(0.68)"/>
+        <!-- Отдельные капли по фону -->
+        <circle cx="790" cy="140" r="9"/>
+        <circle cx="830" cy="96" r="5"/>
+        <circle cx="950" cy="70" r="6"/>
+        <circle cx="410" cy="300" r="7"/>
+        <circle cx="360" cy="360" r="4"/>
+        <circle cx="1320" cy="440" r="6"/>
+        <circle cx="1410" cy="510" r="4"/>
+        <circle cx="560" cy="860" r="6"/>
+        <circle cx="610" cy="915" r="4"/>
+        <ellipse cx="900" cy="560" rx="18" ry="5" transform="rotate(-28 900 560)"/>
+        <ellipse cx="270" cy="470" rx="14" ry="4.5" transform="rotate(38 270 470)"/>
+        <ellipse cx="1190" cy="330" rx="12" ry="4" transform="rotate(20 1190 330)"/>
+    </g>
+</svg>
